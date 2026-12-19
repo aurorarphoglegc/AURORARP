@@ -37,7 +37,7 @@ dist-ssr
 !.env.example
 
 # SQL privado (manter backup local)
-supabase/
+/supabase/
 
 
 # Scripts SQL locais de migracao e reversao
