@@ -4,4 +4,4 @@ Portal oficial da comunidade Aurora RP, um universo de roleplay inspirado no mun
 
 O site reúne informações sobre o servidor, inscrições e ferramentas para alunos, professores e equipe.
 
-Acesse [aurorarphog.tech]([http://aurorarphog.tech/]).
+Acesse [aurorarphog.tech](http://aurorarphog.tech/).
