@@ -11,6 +11,7 @@ import { TeacherDirectory } from "@/components/TeacherDirectory";
 import { SubjectManagement } from "@/components/SubjectManagement";
 import { moderation } from "@/repositories/moderation";
 import { AcademicManagement } from "@/components/AcademicManagement";
+import { HouseCupManagement } from "@/components/HouseCupManagement";
 import { admissionsRepository as repo } from "@/repositories";
 import { QueryState, report } from "@/lib/feedback";
 import { appLabel } from "@/lib/models";
@@ -23,6 +24,7 @@ import {
   GraduationCap,
   Ban,
   BookOpen,
+  Trophy,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
@@ -185,6 +187,8 @@ function Staff() {
               ["characters", "Personagens", Users],
               ["teachers", "Professores", BookOpen],
               ["subjects", "Disciplinas", GraduationCap],
+              // Lucas — 24/12/2026: adiciona a Copa das Casas após Disciplinas.
+              ["house-cup", "Copa das Casas", Trophy],
               ["moderation", "Moderação", Ban],
               ["audit", "Registro de ações", ClipboardList],
             ] as const
@@ -313,6 +317,8 @@ function Staff() {
             </div>
           </div>
         )}
+        {/* Lucas — 24/12/2026: exibe a Copa das Casas no painel Staff. */}
+        {view === "house-cup" && <HouseCupManagement />}
         {view === "moderation" && <ModerationPanel />}
         {view === "teachers" && <TeacherDirectory />}
         {view === "subjects" && <SubjectManagement />}

@@ -235,6 +235,28 @@ export const academic = {
         p_feedback: feedback,
       }),
     ),
-  award: (id: string, points: number, reason: string) =>
+  // Lucas — 24/12/2026: consulta os últimos 50 lançamentos.
+  recentHousePoints: () =>
+    result(
+      db()
+        .from("house_point_entries")
+        .select("id,character_id,points,reason,created_at")
+        .order("created_at", { ascending: false })
+        .limit(50),
+    ) as Promise<(PointEntry & { character_id: string })[]>,
+  // Lucas — 24/12/2026: consultas do ranking, das casas e do histórico.
+  houseRanking: () =>
+    result(db().rpc("house_leaderboard")) as Promise<Ranking[]>,
+  pointHouses: () =>
+    result(db().from("houses").select("id,slug,name")) as Promise<House[]>,
+  pointHistory: (id: string) =>
+    result(
+      db()
+        .from("house_point_entries")
+        .select("id,points,reason,created_at")
+        .eq("character_id", id)
+        .order("created_at", { ascending: false }),
+    ) as Promise<PointEntry[]>,
+  award: (id: string, points: number, reason: string | null) =>
     result(db().rpc("award_house_points", { p_character: id, p_points: points, p_reason: reason })),
 };

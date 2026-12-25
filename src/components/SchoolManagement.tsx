@@ -14,6 +14,7 @@ import { schoolRepository as repo } from "@/repositories";
 import { QueryState, report } from "@/lib/feedback";
 import { SchoolCalendar } from "./SchoolCalendar";
 import { AcademicManagement } from "./AcademicManagement";
+import { HouseCupManagement } from "./HouseCupManagement";
 import { RecoveryManagement } from "./WeeklyRecovery";
 import { btnPrimary, btnOutline } from "@/lib/ui";
 import type { LessonPlan, SchoolClass, SchoolNotice } from "@/lib/models";
@@ -26,6 +27,7 @@ import {
   FileText,
   Users,
   GraduationCap,
+  Trophy,
 } from "lucide-react";
 import { toast } from "sonner";
 const field =
@@ -112,6 +114,8 @@ export function SchoolManagement() {
     ["calendar", "Cronograma", CalendarDays],
     ["lesson", "Marcar aula", CalendarPlus],
     ["wall", "Mural", ScrollText],
+    // Lucas — 24/12/2026: adiciona a Copa das Casas após o Mural.
+    ["house-cup", "Copa das Casas", Trophy],
     ["plans", "Planejamento de aulas", NotebookPen],
     ["enrollments", "Matrículas", Users],
     ["attendance", "Chamada e provas", ClipboardCheck],
@@ -203,6 +207,8 @@ export function SchoolManagement() {
           </p>
         </header>
 
+        {/* Lucas — 24/12/2026: exibe a Copa das Casas na Gestão Escolar. */}
+        {tab === "house-cup" && <HouseCupManagement />}
         {tab === "enrollments" && <EnrollmentManagement subjects={eligibleSubjects} />}
         {tab === "gradebook" && (
           <GradebookManagement
