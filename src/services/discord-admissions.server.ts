@@ -368,7 +368,7 @@ export async function discordAdmissions(request: Request): Promise<Response> {
                   title: outcome.title,
                   description:
                     outcome.description +
-                    "\n\n[Painel do Aluno](https://aurorarp.org/painel-aluno)",
+                    "\n\n[Painel do Aluno](https://aurorarphog.tech/painel-aluno)",
                   color: outcome.color,
                   footer: { text: "Aurora RP • Processo de admissão" },
                 },
