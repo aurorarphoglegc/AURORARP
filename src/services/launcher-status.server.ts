@@ -67,7 +67,7 @@ export async function launcherStatus(request: Request): Promise<Response> {
     const { data: activeBan, error: banErr } = await supabase
       .from("site_bans")
       .select("id")
-      .eq("profile_id", profile.id)
+      .eq("discord_id", discordId)
       .is("revoked_at", null)
       .limit(1)
       .maybeSingle();
