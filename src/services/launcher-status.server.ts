@@ -78,7 +78,7 @@ export async function launcherStatus(request: Request): Promise<Response> {
     const { data: grants, error: grantErr } = await supabase
       .from("role_grants")
       .select("role")
-      .eq("profile_id", profile.id);
+      .eq("discord_id", discordId);
 
     if (grantErr) throw grantErr;
 
@@ -92,7 +92,7 @@ export async function launcherStatus(request: Request): Promise<Response> {
     const { data: app, error: appErr } = await supabase
       .from("applications")
       .select("status")
-      .eq("profile_id", profile.id)
+      .eq("applicant_id", profile.id)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
