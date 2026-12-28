@@ -2,6 +2,7 @@ import "./lib/error-capture";
 import { discordAdmissions } from "./services/discord-admissions.server";
 import { syncDiscordOrigins } from "./services/discord-origins.server";
 import { syncDiscordHouses } from "./services/discord-houses.server";
+import { launcherStatus } from "./services/launcher-status.server";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -48,14 +49,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      if (
-        ["/api/discord-admissions", "/api/discord-student"].includes(new URL(request.url).pathname)
-      )
+      const { pathname } = new URL(request.url);
+      if (["/api/discord-admissions", "/api/discord-student"].includes(pathname))
         return discordAdmissions(request);
-      if (new URL(request.url).pathname === "/api/discord-origins")
-        return syncDiscordOrigins(request);
-      if (new URL(request.url).pathname === "/api/discord-houses")
-        return syncDiscordHouses(request);
+      if (pathname === "/api/discord-origins") return syncDiscordOrigins(request);
+      if (pathname === "/api/discord-houses") return syncDiscordHouses(request);
+      if (pathname === "/api/launcher/status") return launcherStatus(request);
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
